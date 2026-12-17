@@ -1,49 +1,54 @@
 ---
-apiversion: app/v1
+apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: blood-bank-deployment
   namespace: default
-  spec:
-    replicas: 3
-    selector:
-      matchLabels:
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: blood-bank
+
+  template:
+    metadata:
+      labels:
         app: blood-bank
-        template:
-          metadata:
-            Labels:
-              app: blood-bank
-              spec:
-                containers:
-                 - name: blood-bank-container
-                   image: 633876206178.dkr.ecr.ap-southeast-2.amazonaws.com/blood-bank:app
-                   ports:
-                      - containerPort: 80
-                        resources:
-                        requests:
-                          memory: "512Mi"
-                          cpu: "500m"
-                          limits:
-                            memory:  "1Gi"
-                            envFrom:
-                            - configMapRef:
-                                name: bank-config
-                                
-                                livenessprobe:
-                                httpGet:
-                                path: /
-                                port: 80
-                                initialDelaySeconds: 30
-                                periodSeconds: 10
-                              readinessProbe:
-                                httpGet: 
-                                path: / 
-                                port: 80
-                                initialDelaySeconds: 30
-                                periodSeconds: 10
-                                
 
-                                 
+    spec:
+      containers:
+        - name: blood-bank-container
+          image: 633876206178.dkr.ecr.ap-southeast-2.amazonaws.com/blood-bank:app
 
+          ports:
+            - containerPort: 80
 
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
 
+          envFrom:
+            - configMapRef:
+                name: bank-config
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 10
+```
