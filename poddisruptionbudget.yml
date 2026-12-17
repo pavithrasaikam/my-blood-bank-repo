@@ -1,12 +1,11 @@
 ---
-apiVersion: networking:k8s:io/v1
+apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: bank-pdb
   namespace: default
-  spec:
-    minAvailable: 2
-    selector:
-      matchLabels:
-        app: blood-bank
-        
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: bank-mysql
