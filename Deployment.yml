@@ -1,14 +1,12 @@
----
+```yaml
 apiVersion: apps/v1
 kind: Deployment
-
 metadata:
   name: blood-bank-deployment
   namespace: default
 
 spec:
   replicas: 3
-
   selector:
     matchLabels:
       app: blood-bank
@@ -22,6 +20,7 @@ spec:
       containers:
         - name: blood-bank-container
           image: 633876206178.dkr.ecr.ap-southeast-2.amazonaws.com/blood-bank:app
+          imagePullPolicy: Always
 
           ports:
             - containerPort: 80
