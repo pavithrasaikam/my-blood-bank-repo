@@ -43,10 +43,11 @@ spec:
             - name: bank-persistent-storage
               mountPath: /var/lib/mysql
 
-  volumeClaimTemplates:
+    volumeClaimTemplates:
     - metadata:
         name: bank-persistent-storage
       spec:
+        storageClassName: gp2
         accessModes:
           - ReadWriteOnce
         resources:
