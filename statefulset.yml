@@ -1,0 +1,54 @@
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: bank-statefulset
+  namespace: default
+
+spec:
+  serviceName: bankservice
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: db
+
+  template:
+    metadata:
+      labels:
+        app: db
+
+    spec:
+      containers:
+        - name: bank-container
+          image: 633876206178.dkr.ecr.ap-southeast-2.amazonaws.com/bloodbank:db
+
+          ports:
+            - containerPort: 3306
+              name: mysql
+
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "1"
+              memory: "2Gi"
+
+          envFrom:
+            - secretRef:
+                name: bank-secret
+
+          volumeMounts:
+            - name: bank-persistent-storage
+              mountPath: /var/lib/mysql
+
+  volumeClaimTemplates:
+    - metadata:
+        name: bank-persistent-storage
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi

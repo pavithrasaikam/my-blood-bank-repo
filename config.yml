@@ -1,0 +1,9 @@
+---
+apiversion: v1
+kind : ConfigMap
+metadata:
+  name: bank-quota
+  namespace: default
+data:
+ DB_HOST: "MYSQL_HOST"
+ DB_PORT: "3306"  

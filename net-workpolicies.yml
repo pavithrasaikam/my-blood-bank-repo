@@ -1,0 +1,23 @@
+---
+apiversion: networking.k8s.io/v1
+kind : NetworkPolicy
+metadata:
+  name: bank-network-policy
+  namespace: default
+  spec:
+    podSelector:
+      matchlabels:
+        app: blood-bank
+        policyTypes:
+        - Ingress
+        - Egress
+        ingress: 
+        - from:
+          - podSelector:
+             matchLabels:
+              app: blood-bank
+              ports:
+              - protocol: TCP
+                port: 3306
+                
+

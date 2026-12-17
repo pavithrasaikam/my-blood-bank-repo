@@ -1,0 +1,21 @@
+---
+apiversion: autoscaling/v2
+kind: HorizontalPodAutoscalar
+metadata:
+  name: blood-bank-hpa
+  namespace: default
+  spec:
+    scaleTargetRef:
+      apiVersin: apps/v1
+      kind: Deployment
+      name: blood-bank-deployment
+      minReplicas: 2
+      maxReplicas: 5
+      metrics:
+      - type: Resource
+        resource:
+          name: cpu
+          target:
+            type: Utilization
+            averageUtilization: 50
+            

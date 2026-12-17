@@ -1,0 +1,33 @@
+---
+apiversion: v1
+kind : Service
+metadata:
+  name: blood-bank-service
+  namespace: default
+  type: ClusterIP
+  spec:
+    selector:
+      app:
+        name: blood-bank
+        port:
+          - protocol: TCP
+            port: 80
+            targetPort: 80
+
+---
+apiversion: v1
+kind: Service
+metadata:
+name: bankservice
+namespace: default
+spec:
+ clusterIp: None
+ selector:
+  app : bank-mysql
+  ports: 
+  - protocol: TCP
+    port: 3306
+    targetPort: 3306
+    
+
+
