@@ -11,12 +11,12 @@ spec:
 
   selector:
     matchLabels:
-      app: db
+      app: bank-mysql
 
   template:
     metadata:
       labels:
-        app: db
+        app: bank-mysql
 
     spec:
       containers:
