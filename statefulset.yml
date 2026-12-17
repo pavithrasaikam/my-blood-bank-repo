@@ -43,7 +43,7 @@ spec:
             - name: bank-persistent-storage
               mountPath: /var/lib/mysql
 
-    volumeClaimTemplates:
+  volumeClaimTemplates:
     - metadata:
         name: bank-persistent-storage
       spec:
