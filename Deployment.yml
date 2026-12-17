@@ -16,7 +16,7 @@ metadata:
               spec:
                 containers:
                  - name: blood-bank-container
-                   image: 633876206178.dkr.ecr.ap-southeast-2.amazonaws.com/bloodbank:app
+                   image: 633876206178.dkr.ecr.ap-southeast-2.amazonaws.com/blood-bank:app
                    ports:
                       - containerPort: 80
                         resources:
